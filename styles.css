@@ -9,7 +9,9 @@
 body {
     background: #232946;
     color: #F4F4F4;
+    padding: 0 20px;
 }
+
 
 .logo {
     width: 320px;
@@ -19,7 +21,8 @@ body {
 }
 
 main {
-    width: 375px;
+    width: 100%;
+    max-width: 375px;
     border-radius: 20px;
     background: #2A2D34;
     margin: 0 auto 32px;
@@ -49,7 +52,7 @@ input {
     cursor: pointer;
 }
 
-/* Remove arrows only from input[type=number] with placeholder 'Digite o valor' */
+/* Remove as setas de input[type=number] com placeholder 'Digite o valor' */
 input[type="number"][placeholder="Digite o valor"]::-webkit-outer-spin-button,
 input[type="number"][placeholder="Digite o valor"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -75,6 +78,7 @@ button {
     justify-content: center;
     letter-spacing: 0.5px;
     cursor: pointer;
+    transition: background 0.3s ease;
 }
 
 button:hover {
@@ -113,12 +117,103 @@ section {
     font-size: 14px;
     font-weight: 500;
     line-height: 18px;
-
 }
 
-.currency-value, .currency-value-to-convert {
+.currency-value,
+.currency-value-to-convert {
     color: #F4F4F4;
     font-size: 19px;
     font-weight: 700;
     line-height: 18px;
+}
+
+/* --- Media Queries --- */
+
+/* Responsividade para telas de até 768px (tablets e laptops menores) */
+@media (max-width: 768px) {
+    body {
+        padding: 0 10px;
+    }
+
+    main {
+        max-width: 98vw;
+        border-radius: 16px;
+    }
+
+    .logo {
+        width: 220px;
+    }
+
+    .currency-value,
+    .currency-value-to-convert {
+        font-size: 17px;
+    }
+}
+
+/* Responsividade para telas de até 480px (smartphones) */
+@media (max-width: 480px) {
+    body {
+        padding: 0 4vw;
+    }
+
+    main {
+        max-width: 100%;
+        min-width: unset;
+        padding: 24px 8px 12px;
+        margin: 0 auto 24px;
+        border-radius: 14px;
+    }
+
+    .logo {
+        width: 180px;
+        margin: 8px auto 2px auto;
+    }
+
+    label {
+        font-size: 14px;
+    }
+
+    select,
+    input {
+        height: 40px;
+        font-size: 15px;
+        margin-bottom: 16px;
+        padding-left: 10px;
+    }
+
+    button {
+        height: 40px;
+        font-size: 15px;
+    }
+
+    section {
+        border-radius: 12px;
+        margin-top: 18px;
+        padding: 8px;
+    }
+
+    .currency-text {
+        font-size: 13px;
+    }
+
+    .currency-value,
+    .currency-value-to-convert {
+        font-size: 16px;
+    }
+}
+
+/* Responsividade para telas muito pequenas (até 350px) */
+@media (max-width: 350px) {
+    .logo {
+        width: 120px;
+    }
+
+    main {
+        padding: 10px 2px 8px;
+    }
+
+    .currency-value,
+    .currency-value-to-convert {
+        font-size: 14px;
+    }
 }
